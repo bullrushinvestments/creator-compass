@@ -1,0 +1,323 @@
+interface Header {
+  key: string;
+  value: string;
+}
+
+interface Redirect {
+  source: string;
+  destination: string;
+  permanent: boolean;
+}
+
+interface CacheRule {
+  path: string;
+  headers: Record<string, string>;
+  edge: number; // Cache time in seconds
+  browser: number; // Browser cache time in seconds
+}
+
+interface VercelConfig {
+  version: 2;
+  rewrites?: Array<{ source: string; destination: string }>;
+}
+
+interface NetlifyConfig {
+  redirects?: Array<{ source: string; destination: string; status: number }>;
+  headers?: Array<{ for: string; values: Record<string, string> }>;
+}
+
+interface DeployConfig {
+  build: {
+    command: string;
+    output: string;
+  };
+  env: Record<string, string>;
+  redirects: Redirect[];
+  headers: Array<{ source: string; headers: Header[] }>;
+  cache: CacheRule[];
+  vercel?: VercelConfig;
+  netlify?: NetlifyConfig;
+}
+
+export const deployConfig: DeployConfig = {
+  // Build configuration for the SaaS application
+  build: {
+    command: 'next build', // Command to build the Next.js application
+    output: '.next', // Output directory for the build artifacts
+  },
+
+  // Environment variables template
+  env: {
+    NEXT_PUBLIC_API_URL: 'https://api.example.com', // Public API URL
+    DATABASE_URL: '', // Database connection string (sensitive, should be managed securely)
+    NEXTAUTH_SECRET: '', // Secret for NextAuth.js (sensitive)
+    NEXTAUTH_URL: 'https://your-saas-domain.com', // URL for NextAuth.js
+    STRIPE_SECRET_KEY: '', // Stripe secret key (sensitive)
+    STRIPE_PUBLIC_KEY: '', // Stripe public key
+  },
+
+  // Redirect rules for SEO and user experience
+  redirects: [
+    {
+      source: '/blog/:slug/old',
+      destination: '/blog/:slug',
+      permanent: true,
+    },
+    {
+      source: '/old-page',
+      destination: '/',
+      permanent: false,
+    },
+  ],
+
+  // Header security policies for enhanced security
+  headers: [
+    {
+      source: '/(.*)',
+      headers: [
+        {
+          key: 'Content-Security-Policy',
+          value:
+            "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.stripe.com;",
+        },
+        {
+          key: 'X-Content-Type-Options',
+          value: 'nosniff',
+        },
+        {
+          key: 'X-Frame-Options',
+          value: 'DENY',
+        },
+        {
+          key: 'Referrer-Policy',
+          value: 'strict-origin-when-cross-origin',
+        },
+        {
+          key: 'Permissions-Policy',
+          value: 'geolocation=(), microphone=(), camera=()',
+        },
+      ],
+    },
+    {
+      source: '/_next/static/(.*)',
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 'public, max-age=31536000, immutable',
+        },
+      ],
+    },
+  ],
+
+  // Caching strategies for static assets and API responses
+  cache: [
+    {
+      path: '/_next/static/(.*)',
+      headers: {
+        'Cache-Control': 'public, max-age=31536000, immutable',
+      },
+      edge: 31536000,
+      browser: 31536000,
+    },
+    {
+      path: '/api/(.*)',
+      headers: {
+        'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+      },
+      edge: 60,
+      browser: 0,
+    },
+  ],
+
+  // Vercel-specific configuration (optional)
+  vercel: {
+    version: 2,
+    rewrites: [
+      {
+        source: '/api/proxy/:path*',
+        destination: 'https://external-api.com/:path*',
+      },
+    ],
+  },
+
+  // Netlify-specific configuration (optional)
+  netlify: {
+    redirects: [
+      {
+        source: '/api/proxy/:path*',
+        destination: 'https://external-api.com/:path*',
+        status: 200,
+      },
+    ],
+    headers: [
+      {
+        for: '/*',
+        values: {
+          'X-Frame-Options': 'DENY',
+        },
+      },
+    ],
+  },
+};
+
+interface Header {
+  key: string;
+  value: string;
+}
+
+interface Redirect {
+  source: string;
+  destination: string;
+  permanent: boolean;
+}
+
+interface CacheRule {
+  path: string;
+  headers: Record<string, string>;
+  edge: number; // Cache time in seconds
+  browser: number; // Browser cache time in seconds
+}
+
+interface VercelConfig {
+  version: 2;
+  rewrites?: Array<{ source: string; destination: string }>;
+}
+
+interface NetlifyConfig {
+  redirects?: Array<{ source: string; destination: string; status: number }>;
+  headers?: Array<{ for: string; values: Record<string, string> }>;
+}
+
+interface DeployConfig {
+  build: {
+    command: string;
+    output: string;
+  };
+  env: Record<string, string>;
+  redirects: Redirect[];
+  headers: Array<{ source: string; headers: Header[] }>;
+  cache: CacheRule[];
+  vercel?: VercelConfig;
+  netlify?: NetlifyConfig;
+}
+
+export const deployConfig: DeployConfig = {
+  // Build configuration for the SaaS application
+  build: {
+    command: 'next build', // Command to build the Next.js application
+    output: '.next', // Output directory for the build artifacts
+  },
+
+  // Environment variables template
+  env: {
+    NEXT_PUBLIC_API_URL: 'https://api.example.com', // Public API URL
+    DATABASE_URL: '', // Database connection string (sensitive, should be managed securely)
+    NEXTAUTH_SECRET: '', // Secret for NextAuth.js (sensitive)
+    NEXTAUTH_URL: 'https://your-saas-domain.com', // URL for NextAuth.js
+    STRIPE_SECRET_KEY: '', // Stripe secret key (sensitive)
+    STRIPE_PUBLIC_KEY: '', // Stripe public key
+  },
+
+  // Redirect rules for SEO and user experience
+  redirects: [
+    {
+      source: '/blog/:slug/old',
+      destination: '/blog/:slug',
+      permanent: true,
+    },
+    {
+      source: '/old-page',
+      destination: '/',
+      permanent: false,
+    },
+  ],
+
+  // Header security policies for enhanced security
+  headers: [
+    {
+      source: '/(.*)',
+      headers: [
+        {
+          key: 'Content-Security-Policy',
+          value:
+            "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.stripe.com;",
+        },
+        {
+          key: 'X-Content-Type-Options',
+          value: 'nosniff',
+        },
+        {
+          key: 'X-Frame-Options',
+          value: 'DENY',
+        },
+        {
+          key: 'Referrer-Policy',
+          value: 'strict-origin-when-cross-origin',
+        },
+        {
+          key: 'Permissions-Policy',
+          value: 'geolocation=(), microphone=(), camera=()',
+        },
+      ],
+    },
+    {
+      source: '/_next/static/(.*)',
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 'public, max-age=31536000, immutable',
+        },
+      ],
+    },
+  ],
+
+  // Caching strategies for static assets and API responses
+  cache: [
+    {
+      path: '/_next/static/(.*)',
+      headers: {
+        'Cache-Control': 'public, max-age=31536000, immutable',
+      },
+      edge: 31536000,
+      browser: 31536000,
+    },
+    {
+      path: '/api/(.*)',
+      headers: {
+        'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+      },
+      edge: 60,
+      browser: 0,
+    },
+  ],
+
+  // Vercel-specific configuration (optional)
+  vercel: {
+    version: 2,
+    rewrites: [
+      {
+        source: '/api/proxy/:path*',
+        destination: 'https://external-api.com/:path*',
+      },
+    ],
+  },
+
+  // Netlify-specific configuration (optional)
+  netlify: {
+    redirects: [
+      {
+        source: '/api/proxy/:path*',
+        destination: 'https://external-api.com/:path*',
+        status: 200,
+      },
+    ],
+    headers: [
+      {
+        for: '/*',
+        values: {
+          'X-Frame-Options': 'DENY',
+        },
+      },
+    ],
+  },
+};

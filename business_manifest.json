@@ -1,0 +1,37 @@
+{
+  "name": "Creator Compass",
+  "type": "saas",
+  "description": "AI-powered content intelligence platform that analyzes your competitors' content performance across all platforms and generates personalized content calendars with viral prediction scores. It's like having a team of data analysts and content strategists working 24/7 to keep you ahead of trends.",
+  "generated_at": "2025-11-22T22:24:27.548504",
+  "components": [
+    "spec",
+    "build",
+    "deploy",
+    "spec_requirements",
+    "spec_architecture",
+    "build_code",
+    "build_test"
+  ],
+  "files_written": [
+    "businesses\\fully_integrated\\saas\\creator-compass\\src\\components\\component.tsx",
+    "businesses\\fully_integrated\\saas\\creator-compass\\__tests__\\component.test.tsx",
+    "businesses\\fully_integrated\\saas\\creator-compass\\vercel.json",
+    "businesses\\fully_integrated\\saas\\creator-compass\\src\\components\\requirements.tsx",
+    "businesses\\fully_integrated\\saas\\creator-compass\\__tests__\\architecture.test.tsx",
+    "businesses\\fully_integrated\\saas\\creator-compass\\vercel.json",
+    "businesses\\fully_integrated\\saas\\creator-compass\\src\\components\\test.tsx",
+    "businesses\\fully_integrated\\saas\\creator-compass\\src\\app\\layout.tsx",
+    "businesses\\fully_integrated\\saas\\creator-compass\\src\\app\\globals.css",
+    "businesses\\fully_integrated\\saas\\creator-compass\\src\\app\\page.tsx"
+  ],
+  "tasks_completed": 7,
+  "tasks_failed": 0,
+  "ap2_estimated_cost": 45.2,
+  "ap2_estimated_tokens": 19500,
+  "ap2_generation_approval": null,
+  "infrastructure_approvals": {
+    "analytics": null,
+    "database": null,
+    "storage": null
+  }
+}
